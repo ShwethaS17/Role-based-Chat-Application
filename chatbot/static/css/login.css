@@ -1,0 +1,204 @@
+/* ===============================
+   Navbar
+================================ */
+.navbar {
+  background-color: #001f3f;
+  padding: 15px 30px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar li {
+  margin-right: 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.navbar a:hover {
+  color: #ffcc00;
+}
+
+/* ===============================
+   Global Styles
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #eef0f2;
+  color: white;
+}
+
+/* ===============================
+   Outer Layout
+================================ */
+.outer-container {
+  margin: 2cm;
+  height: calc(100vh - 4cm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* White Outer Box */
+.white-box {
+  background-color: white;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Blue Inner Box */
+.blue-inner-box {
+  background-color: #003366;
+  width: 90%;
+  height: 90%;
+  border-radius: 8px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Left Image */
+.inner-image {
+  flex: 1;
+}
+
+.inner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right Form Area */
+.login-form-area {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+
+.login-form-area h2 {
+  margin-bottom: 25px;
+  text-align: center;
+  color: white;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 15px;
+  font-weight: bold;
+  color: white;
+}
+
+input[type="text"],
+input[type="password"] {
+  padding: 10px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #ffcc00;
+  color: #003366;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #ffd633;
+}
+
+p {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+  color: white;
+}
+
+p a {
+  color: #66ccff;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+  text-decoration-color: white;
+}
+
+/* ===============================
+   Responsive Design
+================================ */
+@media (max-width: 900px) {
+  .blue-inner-box {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .inner-image {
+    height: 200px;
+  }
+
+  .login-form-area {
+    padding: 20px;
+  }
+
+  .outer-container {
+    margin: 1cm;
+  }
+}
+
+/* ===============================
+   Password Toggle
+================================ */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+}

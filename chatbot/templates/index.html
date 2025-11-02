@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Website</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Header Section -->
+<section class="header">
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('about') }}">ABOUT</a></li>
+        <li><a href="{{ url_for('course') }}">COURSES</a></li>
+        <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+        <li><a href="{{ url_for('login') }}">LOGIN</a></li>
+        <li><a href="{{ url_for('signup') }}">SIGNUP</a></li>
+      </ul>
+    </nav>
+
+    <div class="text-box">
+      <h1>Welcome to College</h1>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="course">
+    <h1>Courses We Offer</h1>
+    <div class="course-horizontal">
+      <div class="course-box">
+         <h3>Engineering</h3>
+        <ul>
+  <li><strong>CSE</strong> - Computer Science and Engineering</li>
+  <li><strong>ECE</strong> - Electronics and Communication Engineering</li>
+  <li><strong>EEE</strong> - Electrical and Electronics Engineering</li>
+  <li><strong>Mechanical</strong> - Mechanical Engineering</li>
+  <li><strong>Civil</strong> - Civil Engineering</li>
+  <li><strong>IT</strong> - Information Technology</li>
+</ul>
+      </div>
+
+      <div class="course-box">
+        <h3>Bachelors</h3>
+       <ul>
+  <li><strong>B.Sc Computer Science</strong> - Bachelor of Science in Computer Science</li>
+  <li><strong>B.Sc Mathematics</strong> - Bachelor of Science in Mathematics</li>
+  <li><strong>BBA</strong> - Bachelor of Business Administration</li>
+</ul>
+      </div>
+
+      <div class="course-box">
+        <h3>Masters</h3>
+        <ul>
+          <li><strong>MCA</strong> - Master of Computer Applications</li>
+          <li><strong>M.Sc</strong> - Master of Science in Computer Science</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Section -->
+  <section class="campus">
+    <h1>Our Global Campus</h1>
+    <div class="row">
+      <div class="campus-col">
+        <img src="{{ url_for('static', filename='images/london.png') }}" alt="Tumkuru Campus">
+      </div>
+      <div class="campus-col">
+        <img src="{{ url_for('static', filename='images/newyork.png') }}" alt="Bangalore Campus">
+      </div>
+      <div class="campus-col">
+        <img src="{{ url_for('static', filename='images/washington.png') }}" alt="Mysore Campus">
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section class="facilities">
+    <h1>Our Facilities</h1>
+    <div class="row">
+      <div class="facilities-col">
+        <img src="{{ url_for('static', filename='images/library.png') }}" alt="Library">
+        <h3>College Library</h3>
+      </div>
+      <div class="facilities-col">
+        <img src="{{ url_for('static', filename='images/basketball.png') }}" alt="Playground">
+        <h3>Play Ground</h3>
+      </div>
+      <div class="facilities-col">
+        <img src="{{ url_for('static', filename='images/cafeteria.png') }}" alt="Cafeteria">
+        <h3>Tasty and Healthy Food Canteen</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta">
+    <h1>Enroll For Our Various Online Courses<br>Anywhere From The World</h1>
+    <a href="{{ url_for('contact') }}" class="hero-btn">CONTACT US</a>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <h1>About Us</h1>
+    <p>
+      We are dedicated to providing a learning environment that fosters academic excellence, personal growth, and lifelong curiosity. Our aim is to equip students with the skills and confidence needed to thrive in an ever-changing world. Through a balance of academics, creativity, and critical thinking, we encourage learners to reach their highest potential. A team of passionate educators supports and guides students at every step of their journey. Our approach emphasizes not only knowledge but also character, integrity, and responsibility. We believe in creating an inclusive and supportive atmosphere where every learner feels valued. With modern facilities and a student-centered approach, we strive to make education both meaningful and inspiring.
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact">
+    <h1>Contact Us</h1>
+    <div class="contact-info">
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Email:</strong> contact@example.com</p>
+      <p><strong>Address:</strong> 123 Education Street, Indiranagar, Bangalore, Karnataka - 560038</p>
+    </div>
+  </section>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

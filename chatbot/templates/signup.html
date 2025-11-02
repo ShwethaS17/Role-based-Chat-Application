@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup</title>
+  <!-- Link external CSS from static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+  <style>
+    /* Background overlay */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 300px;
+    }
+
+    .modal h3 {
+      margin-bottom: 20px;
+      color: #003366;
+    }
+
+    .modal button {
+      margin: 10px 0;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #003366;
+      color: white;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    .modal button:hover {
+      background-color: #0055aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="modal">
+    <h3>Signup as</h3>
+<a href="{{ url_for('signup_student') }}" class="btn">Student</a>
+<a href="{{ url_for('signup_teacher') }}" class="btn">Teacher</a>
+
+
+
+
+  </div>
+</body>
+</html>

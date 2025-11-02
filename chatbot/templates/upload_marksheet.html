@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Marksheet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background-color: #f4f4f4; }
+        h2 { color: #333; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .success { color: green; }
+        .danger { color: red; }
+        .warning { color: orange; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 5px 0; }
+        input[type="file"] { padding: 10px; }
+        button { padding: 10px 20px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .back-link { margin-top: 20px; display: inline-block; }
+        .preview { margin-top: 20px; overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Upload Marksheets (Excel)</h2>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul>
+              {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <!-- File upload form -->
+        <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" id="file" required />
+            <button type="submit">Upload & Generate PDFs</button>
+        </form>
+
+        <!-- Preview Excel (optional) -->
+        {% if preview_data %}
+        <div class="preview">
+            <h3>Excel Preview</h3>
+            {{ preview_data|safe }}
+        </div>
+        {% endif %}
+
+        <a class="back-link" href="{{ url_for('chatbot') }}">&#8592; Back to Chatbot</a>
+    </div>
+
+    <script>
+        // Frontend file validation
+        document.getElementById('file').addEventListener('change', function() {
+            const allowedExtensions = /(\.xls|\.xlsx)$/i;
+            if (!allowedExtensions.exec(this.value)) {
+                alert('Please upload an Excel file (.xls or .xlsx)');
+                this.value = ''; // clear input
+            }
+        });
+    </script>
+</body>
+</html>

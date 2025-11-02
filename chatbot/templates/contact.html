@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}" />
+</head>
+<body>
+
+  <!-- Header with background -->
+<section class="header">
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('about') }}">ABOUT</a></li>
+        <li><a href="{{ url_for('course') }}">COURSES</a></li>
+        <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+        <li><a href="{{ url_for('login') }}">LOGIN</a></li>
+        <li><a href="{{ url_for('signup') }}">SIGNUP</a></li>
+      </ul>
+    </nav>
+
+
+    <h1>Contact Us</h1>
+  </section>
+
+  <!-- Contact Info -->
+  <section class="contact-section">
+    <div class="contact-container">
+      <p><strong>📱 Phone:</strong> +91 98765 43210</p>
+      <p><strong>📧 Email:</strong> contact@example.com</p>
+      <p><strong>📍 Address:</strong> 123 Education Street, Indiranagar, Bangalore, Karnataka - 560038</p>
+    </div>
+  </section>
+
+</body>
+</html>

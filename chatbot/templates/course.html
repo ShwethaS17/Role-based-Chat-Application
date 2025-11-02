@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses & Facilities</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/course.css') }}">
+</head>
+<body>
+
+  <!-- Header with background image -->
+ <section class="header">
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('about') }}">ABOUT</a></li>
+        <li><a href="{{ url_for('course') }}">COURSES</a></li>
+        <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+        <li><a href="{{ url_for('login') }}">LOGIN</a></li>
+        <li><a href="{{ url_for('signup') }}">SIGNUP</a></li>
+      </ul>
+    </nav>
+
+
+    <h1>Course We Offer</h1>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="course">
+    <h1>Courses We Offer</h1>
+    <div class="course-horizontal">
+
+      <!-- Intermediate -->
+      <div class="course-box">
+        <h3>Engineering</h3>
+        <ul>
+  <li><strong>CSE</strong> - Computer Science and Engineering</li>
+  <li><strong>ECE</strong> - Electronics and Communication Engineering</li>
+  <li><strong>EEE</strong> - Electrical and Electronics Engineering</li>
+  <li><strong>Mechanical</strong> - Mechanical Engineering</li>
+  <li><strong>Civil</strong> - Civil Engineering</li>
+  <li><strong>IT</strong> - Information Technology</li>
+</ul>
+
+      </div>
+
+      <!-- Graduation -->
+      <div class="course-box">
+        <h3>Bachelors</h3>
+       <ul>
+  <li><strong>B.Sc Computer Science</strong> - Bachelor of Science in Computer Science</li>
+  <li><strong>B.Sc Mathematics</strong> - Bachelor of Science in Mathematics</li>
+  <li><strong>BBA</strong> - Bachelor of Business Administration</li>
+</ul>
+
+      </div>
+
+      <!-- Post Graduation -->
+      <div class="course-box">
+        <h3>Masters</h3>
+        <ul>
+          <li><strong>MCA</strong> - Master of Computer Applications</li>
+          <li><strong>M.Sc</strong> - Master of Science in Computer Science</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section class="facilities">
+    <h1>Our Facilities</h1>
+    <div class="row">
+
+      <!-- Library -->
+      <div class="facilities-col">
+        <img src="{{ url_for('static', filename='images/library.png') }}" alt="Library">
+        <h3>College Library</h3>
+      </div>
+
+      <!-- Playground -->
+      <div class="facilities-col">
+        <img src="{{ url_for('static', filename='images/basketball.png') }}" alt="Playground">
+        <h3>Play Ground</h3>
+      </div>
+
+      <!-- Cafeteria -->
+      <div class="facilities-col">
+        <img src="{{ url_for('static', filename='images/cafeteria.png') }}" alt="Cafeteria">
+        <h3>Tasty and Healthy Food Canteen</h3>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

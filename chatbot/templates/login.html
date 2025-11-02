@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login - My College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="outer-container">
+        <div class="white-box">
+            <div class="blue-inner-box">
+
+                <!-- Left Side Image -->
+                <div class="inner-image">
+                    <img src="{{ url_for('static', filename='images/login.png') }}" alt="Campus">
+                </div>
+
+                <!-- Right Side Login Form -->
+                <div class="login-form-area">
+                    <h2>Login</h2>
+                    
+                    {% if error %}
+                        <p style="color:red;">{{ error }}</p>
+                    {% endif %}
+
+                    <form id="login-form" method="POST" action="{{ url_for('login') }}">
+                        <!-- Role Selector -->
+                        <label for="role">Login as:</label>
+<select id="role" name="role" required>
+    <option value="">-- Select Role --</option>
+    <option value="student">Student</option>
+    <option value="teacher">Teacher</option> <!-- value must be lowercase -->
+</select>
+
+
+                        <!-- Email Input -->
+                        <label for="email">Email ID:</label>
+                        <input type="text" id="email" name="email" required>
+
+                        <!-- USN / EmployeeID Input -->
+                        <label for="user_id" id="id-label">ID (USN / EmployeeID):</label>
+                        <input type="text" id="user_id" name="usn" required>
+
+                        <!-- Password Input -->
+                        <label for="password">Password:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" required>
+                            <span class="toggle-password" onclick="togglePassword()">👁</span>
+                        </div>
+
+                        <button type="submit">Login</button>
+                    </form>
+
+                    <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Password toggle & dynamic placeholder JS -->
+    <script>
+    const roleSelect = document.getElementById("role");
+    const userIdInput = document.getElementById("user_id");
+    const idLabel = document.getElementById("id-label");
+
+    roleSelect.addEventListener("change", function () {
+        if (this.value === "student") {
+            userIdInput.name = "usn";
+            userIdInput.placeholder = "Enter your USN";
+            idLabel.textContent = "ID (USN):";
+        } else if (this.value === "teacher") {
+            userIdInput.name = "usn"; // Keep backend form key same as before
+            userIdInput.placeholder = "Enter your Employee ID";
+            idLabel.textContent = "ID (EmployeeID):";
+        } else {
+            userIdInput.placeholder = "";
+            idLabel.textContent = "ID (USN / EmployeeID):";
+        }
+    });
+
+    function togglePassword() {
+        const passwordInput = document.getElementById("password");
+        const toggleBtn = document.querySelector(".toggle-password");
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type", type);
+        toggleBtn.textContent = type === "password" ? "👁" : "🙈";
+    }
+    </script>
+</body>
+</html>

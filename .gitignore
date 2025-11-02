@@ -1,0 +1,19 @@
+
+
+# Ignore virtual environments
+venv/
+.venv/
+
+# Ignore model and large ML files
+*.pkl
+*.pt
+*.h5
+
+# Ignore cache
+__pycache__/
+*.pyc
+
+# Ignore environment configs
+.env
+instance/
+

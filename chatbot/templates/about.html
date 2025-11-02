@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Eduford</title>
+  <!-- CSS from static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+</head>
+<body>
+
+  <!-- Header Section -->
+<section class="header">
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('about') }}">ABOUT</a></li>
+        <li><a href="{{ url_for('course') }}">COURSES</a></li>
+        <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+        <li><a href="{{ url_for('login') }}">LOGIN</a></li>
+        <li><a href="{{ url_for('signup') }}">SIGNUP</a></li>
+      </ul>
+    </nav>
+
+
+    <h1>About Us</h1>
+  </section>
+
+  <!-- About Content Section -->
+  <section class="about-content">
+    <div class="row">
+      <div class="about-col">
+        <p>
+          Our institution is committed to fostering a dynamic and inclusive learning environment where students can grow both academically and personally. With a focus on innovation and critical thinking, we strive to equip learners with the tools they need to face global challenges. Our curriculum balances theoretical knowledge with real-world applications. We emphasize leadership skills, ethical values, and a spirit of inquiry. The faculty consists of experienced educators who bring passion and expertise to the classroom. Modern facilities, including state-of-the-art labs, libraries, and sports arenas, support the holistic development of every student. We nurture creativity and encourage participation in co-curricular and extracurricular activities. Research and project-based learning form an integral part of our framework. Students are guided to explore, experiment, and express their ideas freely. We maintain strong industry connections to ensure students are career-ready. Guest lectures, internships, and workshops are regularly organized. Community engagement and social responsibility are embedded in our ethos.
+        </p>
+      </div>
+      <div class="about-col">
+        <!-- Image from static folder -->
+        <img src="{{ url_for('static', filename='images/about.jpg') }}" alt="About Us Image">
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

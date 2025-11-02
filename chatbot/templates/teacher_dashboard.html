@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ session['name'] }}</h1>
+    
+    <h2>Upload Marksheet</h2>
+    <form action="{{ url_for('upload_marksheet') }}" method="POST" enctype="multipart/form-data">
+        <label for="student_id">Student ID:</label>
+        <input type="text" name="student_id" required>
+        
+        <label for="file">Choose File:</label>
+        <input type="file" name="file" required>
+        
+        <button type="submit">Upload</button>
+    </form>
+
+    <p><a href="{{ url_for('logout') }}">Logout</a></p>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Sign Up - My College</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="{{ url_for('index') }}">HOME</a></li>
+      <li><a href="{{ url_for('login') }}">LOGIN</a></li>
+    </ul>
+  </nav>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="signup-page">
+    <h2>Create Student Account</h2>
+    <form method="POST" action="{{ url_for('signup_student') }}">
+      
+      <label for="name">Student Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter full name" required>
+
+      <label for="usn">USN:</label>
+      <input type="text" id="usn" name="usn" placeholder="Enter USN" required>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" required>
+
+      <label for="father">Father Name:</label>
+      <input type="text" id="father" name="father" placeholder="Enter father name" required>
+
+      <label for="mother">Mother Name:</label>
+      <input type="text" id="mother" name="mother" placeholder="Enter mother name" required>
+
+      <label for="student_phone">Student Phone Number:</label>
+      <input type="tel" id="student_phone" name="student_phone" pattern="[0-9]{10}" placeholder="Enter 10-digit phone number" required>
+
+      <label for="parent_phone">Parent Phone Number:</label>
+      <input type="tel" id="parent_phone" name="parent_phone" pattern="[0-9]{10}" placeholder="Enter 10-digit phone number" required>
+
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" placeholder="Enter address" required></textarea>
+
+<label for="program">Program Type:</label>
+<select id="program" name="program" required>
+  <option value="">Select Program</option>
+  <option value="Bachelor">Bachelor</option>
+  <option value="Master">Master</option>
+  <option value="Engineering">Engineering</option>
+</select>
+
+<label for="branch">Branch:</label>
+<select id="branch" name="branch" required>
+  <option value="">Select Branch</option>
+</select>
+
+
+      <label for="admission_year">Admission Year:</label>
+      <select id="admission_year" name="admission_year" required>
+        <option value="">Select Year</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2024">2023</option>
+      </select>
+
+      <label for="email">Email ID:</label>
+      <input type="email" id="email" name="email" placeholder="Enter email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+      <label for="confirm_password">Confirm Password:</label>
+      <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm password" required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </section>
+
+  <script>
+  // Branch options grouped by program
+  const branches = {
+  Bachelor: ["BCA", "B.Sc", "B.Com"],
+  Master: ["MCA", "MBA", "M.Sc"],
+  Engineering: ["CSE", "EEE", "ECE", "Mechanical", "IT", "Civil"]
+};
+
+  const programSelect = document.getElementById("program");
+  const branchSelect = document.getElementById("branch");
+
+  programSelect.addEventListener("change", function () {
+    const program = this.value;
+
+    // Clear old options
+    branchSelect.innerHTML = '<option value="">Select Branch</option>';
+
+    if (program && branches[program]) {
+      branches[program].forEach(branch => {
+        const option = document.createElement("option");
+        option.value = branch;
+        option.textContent = branch;
+        branchSelect.appendChild(option);
+      });
+    }
+  });
+</script>
+</body>
+</html>

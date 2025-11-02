@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>College Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+  <style>
+    /* small inline styles to show delete button on message selection */
+    .msg { position: relative; padding: 10px; margin: 8px; border-radius: 8px; max-width: 80%; }
+    .msg.left { background: #f1f1f1; align-self: flex-start; }
+    .msg.right { background: #d1f0d1; align-self: flex-end; }
+    .msg.system-msg { background: #fff3cd; text-align: center; }
+    .delete-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      display: none;
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .msg.show-delete .delete-btn { display: inline-block; }
+    .controls { display:flex; gap:8px; align-items:center; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <div>
+          <h1>College Chat</h1>
+          <p class="subtitle">Share updates, notes & files</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span id="roleBadge" class="badge">{{ session.get('role', 'User') }}</span>
+
+      {% if session.get('role') == 'teacher' %}
+  <!-- Upload Marksheets -->
+  <form action="{{ url_for('upload_marksheet_chatbot') }}" method="POST" enctype="multipart/form-data" style="display:inline;">
+    <input type="file" name="file" accept=".xls,.xlsx" required>
+    <button type="submit" class="btn ghost">📊 Upload Marksheets</button>
+  </form>
+
+  <!-- Upload Assignments -->
+  <form action="{{ url_for('upload_assignment_teacher') }}" method="POST" enctype="multipart/form-data" style="display:inline;">
+    <input type="file" name="file" required>
+    <button type="submit" class="btn ghost">📤 Upload Assignment</button>
+  </form>
+{% endif %}
+
+{% if session.get('role') == 'student' %}
+  <!-- Student Upload Assignments -->
+  <form action="{{ url_for('upload_assignment') }}" method="POST" enctype="multipart/form-data" style="display:inline;">
+    <input type="file" name="file" required>
+    <button type="submit" class="btn ghost">📤 Upload Assignment</button>
+  </form>
+
+  <!-- Student View Marksheets -->
+  <a href="{{ url_for('view_marksheets') }}" class="btn-view">📄 View My Marksheets</a>
+{% endif %}
+
+        <div class="controls">
+          <button id="refresh-btn" class="btn ghost" title="Refresh page">↻</button>
+          <button id="clear-chat-btn" class="btn ghost" title="Clear chat">🧹 Clear Chat</button>
+          <button id="logout-btn" class="btn danger">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chat area -->
+    <main id="chat-messages" class="chat-area" style="display:flex; flex-direction:column;">
+      <div class="empty">Start a conversation...</div>
+    </main>
+
+    <!-- Composer -->
+    <footer class="composer">
+      <input id="chat-input" type="text" placeholder="Type your message..." />
+      <button id="send-btn" class="btn primary">Send</button>
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const chatMessages = document.getElementById("chat-messages");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const displayedIds = new Set();
+
+    const role = "{{ session.get('role', '') }}";
+    const currentUserId = "{{ session.get('user_id', '') }}";
+
+    function safeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function isLinkHtml(s) {
+      return typeof s === "string" && s.includes("<a ");
+    }
+
+    function createMessageElement(msg) {
+      const div = document.createElement("div");
+      div.className = msg.role === "student" ? "msg right" :
+                      msg.role === "teacher" ? "msg left" :
+                      "msg system-msg";
+      div.dataset.id = msg.id;
+      div.dataset.role = msg.role || '';
+      // system messages are not deletable
+      const canDelete = (msg.role !== 'system') &&
+                        (String(currentUserId) === (msg.from_user || '') || role === 'teacher');
+
+      let messageContent = msg.message || "";
+      if (!isLinkHtml(messageContent)) messageContent = safeHtml(messageContent);
+      let responseHtml = "";
+      if (msg.response) responseHtml = `<br><em>Bot:</em> ${safeHtml(msg.response)}`;
+
+      const roleLabel = msg.role !== "system" ? `<strong>${safeHtml(msg.role)}:</strong> ` : "";
+      div.innerHTML = `
+        <div class="content">
+          ${roleLabel}
+          ${messageContent}
+          ${responseHtml}
+        </div>
+      `;
+
+      // store from_user for permission checks (backend returns it if present)
+      if (msg.from_user) div.dataset.fromUser = msg.from_user;
+
+      // delete button UI
+      const delBtn = document.createElement("button");
+      delBtn.className = "delete-btn";
+      delBtn.textContent = "Delete";
+      delBtn.title = "Delete this message";
+      if (!canDelete) delBtn.style.display = "none";
+
+      delBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!confirm("Confirm delete this message?")) return;
+        deleteMessage(msg.id, div);
+      });
+
+      div.appendChild(delBtn);
+
+      // click -> toggle delete button visibility (only if deletable)
+      div.addEventListener("click", (ev) => {
+        // don't toggle when clicking on a link
+        if (ev.target.tagName === 'A') return;
+        if (!canDelete) return;
+        div.classList.toggle("show-delete");
+      });
+
+      return div;
+    }
+
+    function addMessageBubble(msg) {
+      if (displayedIds.has(msg.id)) return;
+      displayedIds.add(msg.id);
+
+      const empty = chatMessages.querySelector(".empty");
+      if (empty) empty.remove();
+
+      // Ensure each message carries from_user when available (returned by backend)
+      const element = createMessageElement(msg);
+      chatMessages.appendChild(element);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function loadChatHistory() {
+      try {
+        const res = await fetch("/get_chat_history");
+        const data = await res.json();
+        if (data.success) {
+          // backend returns messages in chronological order
+          data.messages.forEach(m => {
+            // backend currently returns id, role, message, response, ts
+            // include from_user in the object if provided by backend
+            addMessageBubble({
+              id: m.id,
+              role: m.role,
+              message: m.message,
+              response: m.response || "",
+              ts: m.ts,
+              from_user: m.from_user || ""
+            });
+          });
+        } else {
+          console.error("Failed to load history:", data.error);
+        }
+      } catch (err) {
+        console.error("loadChatHistory failed", err);
+      }
+    }
+
+    async function sendMessage(msg) {
+      if (!msg || !msg.trim()) return;
+      chatInput.value = "";
+
+      try {
+        const res = await fetch("/get_response", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ msg })
+        });
+        await res.json(); // response contains bot reply (or empty for teacher)
+        // Refresh chat after sending
+        await loadChatHistory();
+      } catch (err) {
+        console.error("sendMessage failed", err);
+      }
+    }
+
+    async function deleteMessage(id, element) {
+      try {
+        const res = await fetch(`/delete_message/${id}`, { method: "DELETE" });
+        const data = await res.json();
+        if (data.success) {
+          element.remove();
+          displayedIds.delete(id);
+        } else {
+          alert(data.error || "Failed to delete");
+        }
+      } catch (err) {
+        console.error("delete failed", err);
+      }
+    }
+
+    async function clearChat() {
+      if (!confirm("Are you sure you want to clear chat? This cannot be undone.")) return;
+      try {
+        const res = await fetch("/clear_chat_history", { method: "POST" });
+        const data = await res.json();
+        if (data.success) {
+          // clear UI
+          displayedIds.clear();
+          chatMessages.innerHTML = `<div class="empty">Start a conversation...</div>`;
+        } else {
+          alert(data.error || data.message || "Failed to clear chat");
+        }
+      } catch (err) {
+        console.error("clear chat failed", err);
+      }
+    }
+
+    // Buttons
+    sendBtn.addEventListener("click", () => sendMessage(chatInput.value));
+    chatInput.addEventListener("keypress", e => { if (e.key === "Enter") sendMessage(chatInput.value); });
+
+    document.getElementById("refresh-btn").addEventListener("click", () => {
+      // user asked "refresh button that refreshes the page and it should not delete previous chat"
+      // reloading the page will keep server data intact and preserve session; UI will reload from server.
+      location.reload();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => window.location.href="/logout");
+    document.getElementById("clear-chat-btn").addEventListener("click", clearChat);
+
+    // Initial load + poll (poll to show new incoming messages)
+    await loadChatHistory();
+    // gentle polling so UI updates with new messages from other users/uploads
+    setInterval(loadChatHistory, 3000);
+  });
+  </script>
+</body>
+</html>
+
+
